@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SCL-90 症状自评量表</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- 开始页面 -->
+        <div class="start-screen" id="start-screen">
+            <div class="header">
+                <h1>SCL-90症状自评量表</h1>
+            </div>
+            
+            <div class="description">
+                <p>SCL-90（Symptom Checklist-90）是一种常用的心理健康自评量表，包含90个项目，涉及感觉、情感、思维、意识、行为、生活习惯、人际关系、饮食睡眠等多个方面。</p>
+                
+                <p>量表只是辅助筛查工具，可以发现和了解自己的情绪状态，测试结果仅供参考，不代表实际诊断。</p>
+                
+                <p>请仔细阅读以下每一条叙述，并根据您最近一周的实际感受，选择最适合的答案。</p>
+            </div>
+            
+            <div class="options-guide">
+                <ul>
+                    <li><strong>A. 从无：</strong>没有或很少时间有</li>
+                    <li><strong>B. 很轻：</strong>少部分时间有</li>
+                    <li><strong>C. 中等：</strong>相当多时间有</li>
+                    <li><strong>D. 偏重：</strong>绝大部分时间有</li>
+                    <li><strong>E. 严重：</strong>全部时间都有</li>
+                </ul>
+            </div>
+            
+            <button class="start-btn" id="start-btn">开始测试</button>
+        </div>
+
+        <!-- 测试页面 -->
+        <div class="test-screen" id="test-screen" style="display: none;">
+            <div class="progress-header">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text" id="progress-text">1 / 90</div>
+            </div>
+
+            <div class="question-card" id="question-card">
+                <div class="question-number" id="question-number">1</div>
+                <div class="question-text" id="question-text"></div>
+                
+                <div class="options-container" id="options-container">
+                    <div class="option-item" data-value="1">
+                        <input type="radio" name="current-answer" value="1" id="opt1">
+                        <label for="opt1">A. 从无</label>
+                    </div>
+                    <div class="option-item" data-value="2">
+                        <input type="radio" name="current-answer" value="2" id="opt2">
+                        <label for="opt2">B. 很轻</label>
+                    </div>
+                    <div class="option-item" data-value="3">
+                        <input type="radio" name="current-answer" value="3" id="opt3">
+                        <label for="opt3">C. 中等</label>
+                    </div>
+                    <div class="option-item" data-value="4">
+                        <input type="radio" name="current-answer" value="4" id="opt4">
+                        <label for="opt4">D. 偏重</label>
+                    </div>
+                    <div class="option-item" data-value="5">
+                        <input type="radio" name="current-answer" value="5" id="opt5">
+                        <label for="opt5">E. 严重</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn prev-btn" id="prev-btn" disabled>上一题</button>
+                <button class="nav-btn next-btn" id="next-btn" disabled>下一题</button>
+                <button class="nav-btn submit-btn" id="submit-btn" style="display: none;">提交测试</button>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div class="results-screen" id="results-screen" style="display: none;">
+            <div class="results-header">
+                <h2>测试结果仅供参考，不作诊断使用</h2>
+                <div class="total-score">
+                    <p>您的SCL-90总分</p>
+                    <div class="score-number" id="total-score">0</div>
+                    <p class="average-score">单项平均分：<span id="average-score">0</span></p>
+                </div>
+            </div>
+
+            <div class="factors-section">
+                <h3>各因子得分及测试情况</h3>
+                <div class="factors-table" id="factors-table">
+                    <!-- 因子结果将通过JavaScript生成 -->
+                </div>
+            </div>
+
+            <div class="factor-explanations" id="factor-explanations">
+                <!-- 因子解释将通过JavaScript生成 -->
+            </div>
+
+            <div class="interpretation-section">
+                <h3>结果解释</h3>
+                <div class="interpretation-content">
+                    <p>请用从容的心态来看待本次测试。无论分数如何，请一定记得，我们始终都在你身边。</p>
+                    <p>SCL-90心理健康自评量表涵盖了情绪状态、思维模式、人际关系、生活习惯等多个维度，它就像一面温暖的镜子，能够你更清晰地看见自己当下的心理状态。需要知道的是，量表得分仅仅是近期心理感受的投射。</p>
+                    <p>若某些因子得分较高，或许只是说明你最近在这些方面确实感受到了压力或困扰，但这绝对不等于你存在严重的问题。很多时候，短期的心理波动本就是生活的常态——可能是学习的节奏、工作的挑战，或是人际交往中的小插曲带来的暂时影响。</p>
+                    <p>如果你发现自己在多个维度上长期感到不适，不妨多给自己一些关注：试着调整自己的作息规律，找到适合自己的放松方式，或是和信任的人好好倾诉聊聊。倘若情绪已经影响到了日常生活，且难以自己调节，也不要犹豫，及时寻求专业的心理咨询帮助，这并不是软弱，而是对自己的负责。</p>
+                    <p>要知道，心理健康和身体健康同样重要，而且，幸就值得被好好关爱定夺。</p>
+                </div>
+
+                <div class="score-guide">
+                    <h4>测试情况分级标准：</h4>
+                    <div class="guide-items">
+                        <div class="guide-item good">
+                            <span class="guide-dot"></span>
+                            <span class="guide-text"><strong>看点：</strong>平均分1.0-2.0分，症状轻微或偶尔出现</span>
+                        </div>
+                        <div class="guide-item light">
+                            <span class="guide-dot"></span>
+                            <span class="guide-text"><strong>轻微：</strong>平均分2.0-3.0分，症状明显但不影响日常生活</span>
+                        </div>
+                        <div class="guide-item medium">
+                            <span class="guide-dot"></span>
+                            <span class="guide-text"><strong>中度：</strong>平均分3.0-4.0分，症状明显且对日常生活有一定影响</span>
+                        </div>
+                        <div class="guide-item severe">
+                            <span class="guide-dot"></span>
+                            <span class="guide-text"><strong>重度：</strong>平均分4.0-5.0分，症状严重且明显影响日常生活</span>
+                        </div>
+                    </div>
+                    <div class="warning-text">
+                        <p>按中国常模结果，如果您的SCL90总分超过160分，单项均分超过2分就应作进一步检查，标准分为大于200分说明你有明显的心理问题，可求助于心理咨询，大于250分比较严重，需要作医学上的评估检查，很可能要做针对性的心理治疗或在医生的指导下服药。</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="restart-btn" id="restart-btn">重新测试</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
